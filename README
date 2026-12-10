@@ -1,0 +1,35 @@
+# TaskFlow
+
+REST API менеджера задач на Python/Flask с хранением в SQLite.
+
+![Python](https://img.shields.io/badge/python-3.10%2B-blue?style=flat&logo=python)
+![License](https://img.shields.io/badge/license-MIT-green?style=flat)
+
+## Описание
+
+TaskFlow — лёгкое REST API для управления задачами: создание, список, просмотр, обновление и удаление.
+Задачи хранятся в SQLite через SQLAlchemy; для запуска нужен только `python app.py`.
+
+## Стек
+
+- **Python** 3.10+
+- **Flask** — веб-фреймворк и маршруты API
+- **SQLAlchemy** — ORM, описание моделей и работа с БД
+- **SQLite** — файловая база данных, не требует отдельного сервера
+
+## Установка
+
+```bash
+pip install flask sqlalchemy
+python app.py
+```
+
+После запуска API доступно по адресу `http://127.0.0.1:5000`.
+
+## API
+
+Описание всех маршрутов, примеры запросов и ответов — в [API.md](API.md).
+
+## Лицензия
+
+MIT — см. [LICENSE](LICENSE).

@@ -1,0 +1,21 @@
+def get_tasks(user_id):
+    """
+    Получает список задач для конкретного пользователя.
+
+    Args:
+        user_id (int): Уникальный идентификатор пользователя.
+
+    Returns:
+        list: Список словарей с задачами пользователя.
+    """
+    
+    # Имитация списка задач из базы данных SQLite
+    all_tasks = [
+        {"id": 1, "user_id": 1, "title": "Сделать лабу по ИТ", "status": "active"},
+        {"id": 2, "user_id": 2, "title": "Купить продукты", "status": "active"}
+    ]
+    
+    # Фильтруем задачи, оставляя только те, что принадлежат нужному user_id
+    user_tasks = [task for task in all_tasks if task["user_id"] == user_id]
+    
+    return user_tasks

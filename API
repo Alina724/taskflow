@@ -1,0 +1,51 @@
+# API TaskFlow
+
+## Авторизация
+
+### POST /auth/register
+Регистрация нового пользователя.
+Тело запроса:
+`{"username": "anna", "email": "anna@mail.ru", "password": "123"}`
+Ответ (201 Created):
+`{"id": 1, "username": "anna"}`
+
+### POST /auth/login
+Вход в систему.
+Тело запроса:
+`{"username": "anna", "password": "123"}`
+Ответ (200 OK):
+`{"access_token": "eyJhbGciOiJIUzI1NiIs..."}`
+
+## Задачи
+
+### GET /tasks
+Получение списка задач.
+Тело запроса: не требуется.
+Ответ (200 OK):
+`[{"id": 1, "title": "Сделать лабу", "status": "active"}]`
+
+### POST /tasks
+Создание новой задачи.
+Тело запроса:
+`{"title": "Купить продукты", "status": "active"}`
+Ответ (201 Created):
+`{"id": 2, "title": "Купить продукты", "status": "active"}`
+
+### GET /tasks/{id}
+Получение задачи по ID.
+Тело запроса: не требуется.
+Ответ (200 OK):
+`{"id": 1, "title": "Сделать лабу", "status": "active"}`
+
+### PUT /tasks/{id}
+Обновление задачи.
+Тело запроса:
+`{"title": "Сделать лабу по ИТ", "status": "done"}`
+Ответ (200 OK):
+`{"id": 1, "title": "Сделать лабу по ИТ", "status": "done"}`
+
+### DELETE /tasks/{id}
+Удаление задачи.
+Тело запроса: не требуется.
+Ответ (204 No Content):
+Тело ответа пустое.
