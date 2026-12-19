@@ -1,4 +1,8 @@
+<<<<<<< HEAD
 # локальная версия API
+=======
+# версия API на сервере
+>>>>>>> 56820f99a0012bb8afb705591d318aeacecefe59
 from pathlib import Path
 from flask import Flask, jsonify, request
 from models import Project, Task, db
