@@ -223,3 +223,6 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+# База данных SQLite для ЛР8 (локальный учебный артефакт)
+*.db
+*.sqlite
