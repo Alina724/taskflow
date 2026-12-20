@@ -1,7 +1,7 @@
 # учебная версия API: CRUD задач
 from pathlib import Path
 from flask import Flask, jsonify, request
-from models import Project, Task, db
+from models import Project, Task, Comment, db
 
 app = Flask(__name__)
 app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///taskflow.db"
@@ -24,6 +24,7 @@ def task_to_dict(task):
 def error(message, status):
     return jsonify({"error": message}), status
 
+
 def init_database():
     with app.app_context():
         db.create_all()
@@ -45,6 +46,7 @@ init_database()
 def get_tasks():
     tasks = Task.query.order_by(Task.id).all()
     return jsonify([task_to_dict(task) for task in tasks])
+
 
 @app.get("/tasks/<int:task_id>")
 def get_task(task_id):
@@ -72,6 +74,7 @@ def create_task():
     db.session.add(task)
     db.session.commit()
     return jsonify(task_to_dict(task)), 201
+
 
 @app.put("/tasks/<int:task_id>")
 def update_task(task_id):
@@ -111,6 +114,50 @@ def delete_task(task_id):
     db.session.delete(task)
     db.session.commit()
     return "", 204
+
+
+@app.post("/projects")
+def create_project():
+    data = request.get_json(silent=True) or {}
+    name = str(data.get("name", "")).strip()
+    if not name:
+        return error("name is required", 400)
+    project = Project(name=name)
+    db.session.add(project)
+    db.session.commit()
+    return jsonify({"id": project.id, "name": project.name}), 201
+
+
+@app.get("/projects/<int:project_id>/tasks")
+def project_tasks(project_id):
+    project = db.session.get(Project, project_id)
+    if project is None:
+        return error("project not found", 404)
+    return jsonify([task_to_dict(task) for task in project.tasks])
+
+
+@app.post("/tasks/<int:task_id>/comments")
+def add_comment(task_id):
+    task = db.session.get(Task, task_id)
+    data = request.get_json(silent=True) or {}
+    text = str(data.get("text", "")).strip()
+    if task is None:
+        return error("task not found", 404)
+    if not text:
+        return error("text is required", 400)
+    comment = Comment(text=text, task_id=task_id)
+    db.session.add(comment)
+    db.session.commit()
+    return jsonify({"id": comment.id, "text": comment.text}), 201
+
+
+@app.get("/tasks/<int:task_id>/comments")
+def get_comments(task_id):
+    task = db.session.get(Task, task_id)
+    if task is None:
+        return error("task not found", 404)
+    return jsonify([{"id": c.id, "text": c.text} for c in task.comments])
+
 
 if __name__ == "__main__":
     app.run(debug=True)
