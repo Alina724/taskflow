@@ -9,11 +9,16 @@ with app.app_context():
         db.session.flush()
 
         db.session.add_all([
-            Task(title="Создать базу данных", status="done", project_id=study.id),
-            Task(title="Добавить модели", status="in_progress", project_id=study.id),
-            Task(title="Проверить GET/tasks", status="open", project_id=study.id),
-            Task(title="Подготовить отчёт", status="open", project_id=personal.id),
-            Task(title="Ответить на вопросы", status="open", project_id=personal.id),
+            Task(title="Создать базу данных",
+                 status="done", project_id=study.id),
+            Task(title="Добавить модели",
+                 status="in_progress", project_id=study.id),
+            Task(title="Проверить GET/tasks",
+                 status="open", project_id=study.id),
+            Task(title="Подготовить отчёт",
+                 status="open", project_id=personal.id),
+            Task(title="Ответить на вопросы",
+                 status="open", project_id=personal.id),
         ])
         db.session.commit()
         print("Создано 5 задач")

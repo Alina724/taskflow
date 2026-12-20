@@ -29,20 +29,24 @@ app.register_blueprint(auth_bp)
 db.init_app(app)
 app.json.ensure_ascii = False
 
+
 # --- JSON-обработчики ошибок ---
 @app.errorhandler(404)
 def not_found(error):
     return jsonify({"error": "not found"}), 404
+
 
 @app.errorhandler(500)
 def server_error(error):
     app.logger.exception("Unhandled server error")
     return jsonify({"error": "internal server error"}), 500
 
+
 # Только для локальной проверки, затем удалите:
 @app.get("/debug/error")
 def debug_error():
     raise RuntimeError("training error")
+
 
 ALLOWED_STATUSES = {"open", "in_progress", "done"}
 

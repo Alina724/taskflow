@@ -1,5 +1,5 @@
 from flask_sqlalchemy import SQLAlchemy
-from models import Project, Task, Comment, User, db
+
 
 db = SQLAlchemy()
 
@@ -49,6 +49,8 @@ class Comment(db.Model):
     id = db.Column(db.Integer, primary_key=True)
     text = db.Column(db.String(300), nullable=False)
     task_id = db.Column(db.Integer, db.ForeignKey("tasks.id"), nullable=False)
+
+
 class User(db.Model):
     id = db.Column(db.Integer, primary_key=True)
     username = db.Column(db.String(80), unique=True, nullable=False)

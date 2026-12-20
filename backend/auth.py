@@ -24,4 +24,3 @@ def register():
     db.session.add(user)
     db.session.commit()
     return jsonify({"id": user.id, "username": user.username}), 201
-    
