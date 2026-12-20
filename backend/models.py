@@ -1,4 +1,5 @@
 from flask_sqlalchemy import SQLAlchemy
+from models import Project, Task, Comment, User, db
 
 db = SQLAlchemy()
 

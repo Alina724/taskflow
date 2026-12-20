@@ -24,14 +24,4 @@ def register():
     db.session.add(user)
     db.session.commit()
     return jsonify({"id": user.id, "username": user.username}), 201
-
-
-@auth_bp.post("/login")
-def login():
-    data = request.get_json(silent=True) or {}
-    user = User.query.filter_by(email=str(data.get("email", "")).lower()).first()
-    if user is None or not bcrypt.check_password_hash(
-        user.password_hash, str(data.get("password", ""))
-    ):
-        return jsonify({"error": "invalid credentials"}), 401
-    return jsonify({"message": "login successful", "user_id": user.id})
+    

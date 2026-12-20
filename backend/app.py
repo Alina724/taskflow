@@ -1,19 +1,48 @@
 # учебная версия API: CRUD задач
+import logging
 from pathlib import Path
 from flask import Flask, jsonify, request
 from models import Project, Task, Comment, db
-from auth import auth_bp, bcrypt
+
+logging.basicConfig(
+    level=logging.INFO,
+    format="%(asctime)s %(levelname)s %(message)s",
+    handlers=[
+        logging.FileHandler("app.log"),
+        logging.StreamHandler(),
+    ],
+)
 
 app = Flask(__name__)
-
 app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///taskflow.db"
 app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
 
-db.init_app(app)
+# --- логирование ---
+app.logger.info("TaskFlow started")
+# -------------------
+
+from auth import auth_bp, bcrypt  # noqa: E402
+
 bcrypt.init_app(app)
 app.register_blueprint(auth_bp)
 
+db.init_app(app)
 app.json.ensure_ascii = False
+
+# --- JSON-обработчики ошибок ---
+@app.errorhandler(404)
+def not_found(error):
+    return jsonify({"error": "not found"}), 404
+
+@app.errorhandler(500)
+def server_error(error):
+    app.logger.exception("Unhandled server error")
+    return jsonify({"error": "internal server error"}), 500
+
+# Только для локальной проверки, затем удалите:
+@app.get("/debug/error")
+def debug_error():
+    raise RuntimeError("training error")
 
 ALLOWED_STATUSES = {"open", "in_progress", "done"}
 
@@ -166,4 +195,4 @@ def get_comments(task_id):
 
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    app.run(debug=False)
